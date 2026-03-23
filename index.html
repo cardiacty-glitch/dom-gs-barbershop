@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dom G's Barbershop | Lehi, UT</title>
+  <meta name="description" content="Dom G's Barbershop in Lehi, Utah. Fresh cuts, clean fades, and sharp lineups. Walk-ins welcome. Located at 110 W Main St. Call (951) 347-6471." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:        #C0392B;
+      --red-dark:   #a93226;
+      --cream:      #F5F0E8;
+      --navy:       #1B2A3B;
+      --navy-light: #243447;
+      --gold:       #C9A84C;
+      --text:       #333333;
+      --light-bg:   #F5F0E8;
+      --white:      #ffffff;
+      --border:     #ddd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.55rem 1.4rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-red:hover { background: var(--red-dark); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.55rem 1.4rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-gold:hover { background: #b8973e; }
+
+    /* ── HERO ── */
+    .hero {
+      background-color: var(--navy);
+      background-image:
+        linear-gradient(rgba(27, 42, 59, 0.88), rgba(27, 42, 59, 0.88)),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80&auto=format");
+      background-size: cover;
+      background-position: center;
+      padding: 7rem 5%;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.3rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .heading-bar {
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 1.25rem;
+    }
+
+    .heading-bar.red { background: var(--red); }
+    .heading-bar.white { background: var(--white); }
+
+    .hero p {
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn-red { font-size: 0.9rem; padding: 0.75rem 1.8rem; }
+    .hero-actions .btn-gold { font-size: 0.9rem; padding: 0.75rem 1.8rem; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--red);
+      padding: 1rem 5%;
+    }
+
+    .trust-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 5%; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: #777;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-top: 4px solid var(--navy);
+      padding: 2rem 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--navy); color: var(--white); }
+
+    .about h2 { color: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .about-callout {
+      background: var(--red);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+
+    .about-callout .big-word {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .about-callout p {
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .about-callout .gold-tag {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+    }
+
+    /* ── HOURS ── */
+    .hours { background: var(--cream); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid #ddd;
+    }
+
+    .hours-table tr:last-child { border-bottom: none; }
+
+    .hours-table td {
+      padding: 0.7rem 0;
+    }
+
+    .hours-table td:first-child {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: #888;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .closed { color: #bbb !important; font-style: italic; }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-item-icon {
+      font-size: 1.3rem;
+      color: var(--red);
+      width: 30px;
+      flex-shrink: 0;
+    }
+
+    .contact-item small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #999;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover { color: var(--red); }
+
+    /* ── CTA ── */
+    .cta-banner {
+      background: var(--navy);
+      padding: 4rem 5%;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .cta-banner h2 { color: var(--white); margin-bottom: 0.5rem; }
+    .cta-banner p { font-size: 0.95rem; opacity: 0.8; margin-bottom: 2rem; }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-actions .btn-red { font-size: 0.9rem; padding: 0.8rem 2rem; }
+    .cta-actions .btn-gold { font-size: 0.9rem; padding: 0.8rem 2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1a24;
+      color: #666;
+      padding: 1.5rem 5%;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    footer a { color: #888; text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .about-grid,
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      section { padding: 3.5rem 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Dom G's Barbershop</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#hours">Hours</a></li>
+      </ul>
+      <a href="tel:9513476471" class="btn-gold">(951) 347-6471</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Lehi, Utah</div>
+    <h1>Fresh Cuts.<br/><span>Sharp Fades.</span></h1>
+    <div class="heading-bar"></div>
+    <p>Dom G's Barbershop — where every client leaves looking clean. Walk-ins welcome. Online booking available.</p>
+    <div class="hero-actions">
+      <a href="tel:9513476471" class="btn-red">Call to Book</a>
+      <a href="https://square.site/book/EMNHPYHC9M5K2/dom-g-barber-lehi-ut" target="_blank" rel="noopener" class="btn-gold">Book Online</a>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">✂ Walk-Ins Welcome</div>
+      <div class="trust-item">📍 110 W Main St, Lehi, UT</div>
+      <div class="trust-item">📅 Open Tue, Wed, Fri & Sat</div>
+      <div class="trust-item">📱 Online Booking Available</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Services</h2>
+        <div class="heading-bar red" style="margin:0 auto 1rem;"></div>
+        <p>From classic cuts to sharp fades — skilled work, every time.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">✂️</div>
+          <h3>Haircut</h3>
+          <p>Clean, precise cuts tailored to your style — from classic taper to modern crop.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Fade</h3>
+          <p>Skin fades, mid fades, high fades — blended smooth and looking fresh.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪒</div>
+          <h3>Beard Trim & Shape</h3>
+          <p>Sharp lines and clean edges to keep your beard looking intentional.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📐</div>
+          <h3>Lineup & Edge Up</h3>
+          <p>Crisp hairline, clean edges, and a sharp finish that makes every cut pop.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👶</div>
+          <h3>Kids' Cuts</h3>
+          <p>Patient, skilled cuts for the little ones — they'll look sharp for school or any occasion.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💈</div>
+          <h3>Classic Barber Cut</h3>
+          <p>Scissors, clippers, and old-school technique for a timeless, polished look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <h2>The Chair. The Craft.</h2>
+          <div class="heading-bar" style="margin-bottom:1.5rem;"></div>
+          <p>Dom G's Barbershop is a Lehi staple for men who care about how they look. Located right on Main Street, it's a shop built on precision cuts, good conversation, and service that keeps clients coming back.</p>
+          <p>Whether you're walking in for the first time or you've had the same barber for years, you'll leave looking — and feeling — dialed in.</p>
+          <p>Walk-ins are always welcome, or book your spot online for guaranteed time with your barber.</p>
+          <div style="margin-top:2rem;">
+            <a href="https://square.site/book/EMNHPYHC9M5K2/dom-g-barber-lehi-ut" target="_blank" rel="noopener" class="btn-gold">Book Your Appointment</a>
+          </div>
+        </div>
+        <div class="about-callout">
+          <div class="big-word">Walk-Ins<br/>Welcome</div>
+          <p>No appointment? No problem.<br/>Come in and get in the chair.</p>
+          <div class="gold-tag">110 W Main St · Lehi, UT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS & CONTACT -->
+  <section class="hours" id="hours">
+    <div class="section-inner">
+      <div class="hours-grid">
+        <div>
+          <h2>Hours</h2>
+          <div class="heading-bar red" style="margin-bottom:1.5rem;"></div>
+          <table class="hours-table">
+            <tbody>
+              <tr><td>Monday</td><td class="closed">Closed</td></tr>
+              <tr><td>Tuesday</td><td>9:00 AM – 6:00 PM</td></tr>
+              <tr><td>Wednesday</td><td>9:00 AM – 6:00 PM</td></tr>
+              <tr><td>Thursday</td><td class="closed">Closed</td></tr>
+              <tr><td>Friday</td><td>9:00 AM – 6:00 PM</td></tr>
+              <tr><td>Saturday</td><td>9:00 AM – 6:00 PM</td></tr>
+              <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Find Us</h2>
+          <div class="heading-bar red" style="margin-bottom:1.5rem;"></div>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div>
+                <small>Phone</small>
+                <a href="tel:9513476471">(951) 347-6471</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <small>Address</small>
+                <span>110 W Main St, Lehi, UT 84043</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📱</div>
+              <div>
+                <small>Online Booking</small>
+                <a href="https://square.site/book/EMNHPYHC9M5K2/dom-g-barber-lehi-ut" target="_blank" rel="noopener">Book on Square →</a>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:2rem;">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=110+W+Main+St+Lehi+UT+84043"
+              target="_blank"
+              rel="noopener"
+              class="btn-red"
+              style="font-size:0.8rem;"
+            >Get Directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2>Ready for a Fresh Cut?</h2>
+    <div class="heading-bar" style="margin:0.75rem auto 1.5rem;"></div>
+    <p>Walk in or book online — either way, you'll leave looking sharp.</p>
+    <div class="cta-actions">
+      <a href="tel:9513476471" class="btn-red">Call (951) 347-6471</a>
+      <a href="https://square.site/book/EMNHPYHC9M5K2/dom-g-barber-lehi-ut" target="_blank" rel="noopener" class="btn-gold">Book Online</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Dom G's Barbershop &mdash; 110 W Main St, Lehi, UT 84043 &mdash; <a href="tel:9513476471">(951) 347-6471</a></p>
+  </footer>
+
+</body>
+</html>
